@@ -31,7 +31,11 @@ includesextra := -I -Iglm -Iglfw/include -I../../libs/rive-renderer/include \
 linkextra := -framework Foundation -framework Cocoa -framework OpenGL -framework IOKit -framework CoreVideo
 
 sources = demo.cpp ../../wander.cpp bmpread.c
-objects = $(sources:.cpp=.o)
+objects = demo.o ../../wander.o bmpread.o
+
+# Rule for compiling C files
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 target = opengl
 
 # clang wants this on lnx
