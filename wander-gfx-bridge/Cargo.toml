@@ -1,0 +1,18 @@
+[package]
+name = "wander-gfx-bridge"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+wasmtime = "31.0"
+wasmtime-wasi = "31.0"
+wasi-graphics-context-wasmtime = { git = "https://github.com/MendyBerger/wasi-webgpu.git", rev = "5c0fc8bb2b597d477236beb00488755d1e94a02d" }
+wasi-surface-wasmtime = { git = "https://github.com/MendyBerger/wasi-webgpu.git", rev = "5c0fc8bb2b597d477236beb00488755d1e94a02d" }
+wasi-frame-buffer-wasmtime = { git = "https://github.com/MendyBerger/wasi-webgpu.git", rev = "5c0fc8bb2b597d477236beb00488755d1e94a02d" }
+wasi-webgpu-wasmtime = { git = "https://github.com/MendyBerger/wasi-webgpu.git", rev = "5c0fc8bb2b597d477236beb00488755d1e94a02d" }
+wgpu-core = "22.0"
+anyhow = "1.0"
+libc = "0.2"

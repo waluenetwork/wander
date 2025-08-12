@@ -1,8 +1,8 @@
 
 ifdef CXX
-	clang := $(CXX)
+	gcc := $(CXX)
 else
-	clang := clang++
+	gcc := g++
 endif
 
 ifdef WASMTIMEAPI
@@ -10,17 +10,17 @@ ifdef WASMTIMEAPI
 else
   wasmtimeapi := ../../wasmtime
 endif
-libwasmtime := $(wasmtimeapi)/lib/libwasmtime.a
+libwasmtime := ../../wasmtime/lib/libwasmtime.a
 
 ifdef GLFWLIB
   libglfw := $(GLFWLIB)/libglfw3.a
 else
-	libglfw := glfw/lib-arm64/libglfw3.a
+	libglfw := $(shell pkg-config --libs glfw3)
 endif
 
 
 options := -std=c++17  -fms-extensions \
-           -Wno-error=extra-tokens -Wno-quoted-include-in-framework-header -O3
+             -g -O0
 includes := -I$(wasmtimeapi)/include -I../../ -I../
 link :=  $(libglfw) $(libwasmtime) 
 
@@ -42,10 +42,10 @@ target = opengl
 CXXFLAGS = $(includes) $(options)  
 
 buildlinux: $(objects)
-	$(clang) $(objects) `pkg-config --libs glx` $(link) -o $(target) 
+	$(gcc) $(objects) `pkg-config --libs glx` $(link) -o $(target) 
 
 build:
-	$(clang) $(includes) $(includesextra) \
+	$(gcc) $(includes) $(includesextra) \
 		$(options) $(optionsextra) \
 		$(link) $(linkextra) -o $(target) $(sources)
 

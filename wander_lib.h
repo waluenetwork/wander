@@ -439,6 +439,7 @@ public:
 
 	ObjectID LoadFromFile(const std::wstring &path) override;
 	ObjectID LoadFromFile(const std::wstring &path, const std::string& function) override;
+	ObjectID LoadFromFileWithGFX(const std::wstring& path, const std::string& function);
 
 	void PushParam(ObjectID renderlet_id, float value) override;
 	void PushParam(ObjectID renderlet_id, double value) override;
